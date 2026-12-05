@@ -2,7 +2,7 @@
   "standard": "VOS-CANON-AUTO-KERNELS-1",
   "source": {
     "repository": "https://github.com/jdhart81/viridis-canon",
-    "canon_commit": "c744b894a3a8ae269c805a82e14838f6ec83a0c0",
+    "canon_commit": "51f9af344e14913b02caa4a0719619b63d86b5f4",
     "ledger": "os/research_statements.json",
     "policy_standard": "VOS-AUTO-INTAKE-1"
   },
@@ -12,8 +12,8 @@
     "automatic_certification_authority": false
   },
   "stats": {
-    "kernels": 3,
-    "live": 3,
+    "kernels": 4,
+    "live": 4,
     "rolled_back": 0
   },
   "kernels": [
@@ -87,6 +87,30 @@
       "live_at": "2026-11-21T01:22:57Z",
       "rolled_back_at": null,
       "rollback": "python3 -m canon_core auto-intake rollback --function loop-mass-balance",
+      "certification_authority": false
+    },
+    {
+      "function_id": "recovery-work-floor",
+      "name": "Recovery work floor: minimum fresh supply to reach a target once recovered supply is counted",
+      "status": "LIVE",
+      "live": true,
+      "statement": "P3.RecoveryWorkFloor",
+      "class": "B",
+      "strengthens": "loop-mass-balance",
+      "decision_family": "governance-coordination",
+      "doi": "10.5281/zenodo.24456116",
+      "research_run": "runs/2026-11-17_P3",
+      "statement_sha256": "5f5a53efa57459cfd1bd276db7c9ceb96886c8d3f54a66b87b907311f7a7252c",
+      "manifest_path": "research/recovery-work-floor/function.json",
+      "manifest_sha256": "3dd7f9dbf30845f4fad9d272e2852f8cc0a7cd15634fc64c3abf4b25a33ac1b9",
+      "summary": "Computes the least fresh supply that can reach a useful-output target when recovered supply also contributes and every conversion efficiency is capped, the same floor with no recovery, and whether a planned fresh supply and efficiencies reach the target.",
+      "boundary": "Exact arithmetic of the capped linear supply model only. It does not establish any real efficiency, efficiency cap or recovered supply, that the recovered supply is available or of usable quality, or that a fresh supply at or above the floor reaches the target at efficiencies below the cap; it is not a Landauer bound, does not use the Intelligence Bound conjecture, and is not empirical validation, Viridis review, certification, a credit, or a registry determination.",
+      "proven": "With fresh and recovered supplies >= 0 and conversion efficiencies between 0 and a common cap emax > 0, reaching a target T needs fresh supply at least (T - emax*wr)/emax; when emax*wr <= T that amount is nonnegative and, run at the cap, gives exactly T, so the floor cannot be raised.",
+      "assumed": "Useful output is linear in each supply (efficiency times supply); both supplies share one efficiency cap; the cap, efficiencies and recovered supply are modeled numbers supplied by the user; no losses, quality limits or availability limits on the recovered supply beyond what the numbers say.",
+      "empirical_validation": "NOT_VALIDATED",
+      "live_at": "2026-12-05T02:56:53Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function recovery-work-floor",
       "certification_authority": false
     }
   ]
