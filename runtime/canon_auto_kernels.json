@@ -2,7 +2,7 @@
   "standard": "VOS-CANON-AUTO-KERNELS-1",
   "source": {
     "repository": "https://github.com/jdhart81/viridis-canon",
-    "canon_commit": "e3b2a90427a7febbc9b99d779b5a1daf90112499",
+    "canon_commit": "079f583a14976ff51a3f45483f9508ab8d922768",
     "ledger": "os/research_statements.json",
     "policy_standard": "VOS-AUTO-INTAKE-1"
   },
@@ -12,8 +12,8 @@
     "automatic_certification_authority": false
   },
   "stats": {
-    "kernels": 2,
-    "live": 2,
+    "kernels": 3,
+    "live": 3,
     "rolled_back": 0
   },
   "kernels": [
@@ -39,6 +39,30 @@
       "live_at": "2026-11-25T03:47:48Z",
       "rolled_back_at": null,
       "rollback": "python3 -m canon_core auto-intake rollback --function cascaded-recovery-virgin-share",
+      "certification_authority": false
+    },
+    {
+      "function_id": "cyclic-symbiosis-product-condition",
+      "name": "Cyclic symbiosis: can a ring of partners all gain from passing flows around?",
+      "status": "LIVE",
+      "live": true,
+      "statement": "P3.CyclicSymbiosis",
+      "class": "B",
+      "strengthens": "reciprocity-corridor",
+      "decision_family": "governance-coordination",
+      "doi": "10.5281/zenodo.24456121",
+      "research_run": "runs/2026-11-18_P3",
+      "statement_sha256": "a6825700fb4c21d12ba330c739d321dd105da3b21c394338cda11ef5a67667c4",
+      "manifest_path": "research/cyclic-symbiosis-product-condition/function.json",
+      "manifest_sha256": "91d575fd66904747aa996e2e16d827a53b7d2e76421255f10a14679943345c9f",
+      "summary": "For a ring of two or more partners, each shipping a by-product to the next at a cost and receiving one from the previous at a value, decides whether some positive set of flows leaves every partner strictly better off (exactly when the product of costs is below the product of values), gives one such flow, and checks a supplied flow partner by partner.",
+      "boundary": "Exact arithmetic of the linear ring model only. It does not establish any real cost, value, partner, material or market; it does not account for capacity limits, transport losses, timing, non-linear payoffs, side payments or exchanges outside the ring; the witness flow is one feasible flow, not a fair, optimal or recommended one; it is not empirical validation, Viridis review, certification, a credit, or a registry determination.",
+      "proven": "For N >= 2 partners with positive costs and values, some strictly positive flow gives every partner a strictly positive net benefit if and only if the product of the costs is strictly below the product of the values; for N = 2 this is the two-partner reciprocity corridor's product condition.",
+      "assumed": "Each partner ships to the next in a fixed ring at a constant cost per unit and values what it receives at a constant value per unit; one period, linear separable payoffs, no capacity limits, losses, side payments or externalities; the costs and values supplied are the real ones.",
+      "empirical_validation": "NOT_VALIDATED",
+      "live_at": "2026-12-01T05:12:03Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function cyclic-symbiosis-product-condition",
       "certification_authority": false
     },
     {
