@@ -2,7 +2,7 @@
   "standard": "VOS-CANON-AUTO-KERNELS-1",
   "source": {
     "repository": "https://github.com/jdhart81/viridis-canon",
-    "canon_commit": "740b8637fb6721daa3ce28ab9f44072805613ec6",
+    "canon_commit": "54b8be9d18331a77c52fba61e05ef77ed589a517",
     "ledger": "os/research_statements.json",
     "policy_standard": "VOS-AUTO-INTAKE-1"
   },
@@ -12,8 +12,8 @@
     "automatic_certification_authority": false
   },
   "stats": {
-    "kernels": 4,
-    "live": 4,
+    "kernels": 5,
+    "live": 5,
     "rolled_back": 0
   },
   "kernels": [
@@ -111,6 +111,30 @@
       "live_at": "2026-12-05T02:56:53Z",
       "rolled_back_at": null,
       "rollback": "python3 -m canon_core auto-intake rollback --function recovery-work-floor",
+      "certification_authority": false
+    },
+    {
+      "function_id": "minimal-corridor-network",
+      "name": "Minimal corridor network: is a connected plan as lean as it can be, and which corridors are critical",
+      "status": "LIVE",
+      "live": true,
+      "statement": "P6.MinimalNetwork",
+      "class": "A",
+      "strengthens": null,
+      "decision_family": "restoration-design",
+      "doi": "10.5281/zenodo.24728924",
+      "research_run": "runs/2026-11-24_P6",
+      "statement_sha256": "972f34a0c90aca5f0fe9574e5710692567582c77383ef8cc9ebf3c5fa5d7564b",
+      "manifest_path": "research/minimal-corridor-network/function.json",
+      "manifest_sha256": "0dae07a1be0fa6360e38e02bed1885cc2b808bc1ed6a1730fd6f314587d8da14",
+      "summary": "For habitat patches joined by corridors, reports whether the network is connected, the proven floor of n - 1 corridors for any connected network, how many corridors sit above that floor, whether the network is a tree (connected with exactly n - 1 corridors), and which corridors would disconnect it if lost alone.",
+      "boundary": "Graph connectivity of the listed patches and corridors only. It does not establish that any corridor is used by any species, that connectivity in this sense is enough for persistence, anything about corridor width, length, quality, cost or reliability, or which network is cheapest when corridors differ in cost; a tree has no spare corridor, so it is never robust to losing one. It is classical graph theory, not a new result, and not empirical validation, Viridis review, certification, a credit, or a registry determination.",
+      "proven": "For any finite set of n patches and any simple corridor network with m corridors: if it is connected then m >= n - 1; it is connected with exactly n - 1 corridors if and only if it is a tree; and in a tree, removing any one corridor disconnects it.",
+      "assumed": "Patches and corridors are only who-connects-to-whom: no corridor width, length, quality, cost, reliability or species use; a listed corridor is taken to connect its two patches; at most one corridor per pair of patches; the patch and corridor list supplied is the real plan.",
+      "empirical_validation": "NOT_VALIDATED",
+      "live_at": "2026-12-07T02:01:05Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function minimal-corridor-network",
       "certification_authority": false
     }
   ]
