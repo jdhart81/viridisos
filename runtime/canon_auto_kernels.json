@@ -2,7 +2,7 @@
   "standard": "VOS-CANON-AUTO-KERNELS-1",
   "source": {
     "repository": "https://github.com/jdhart81/viridis-canon",
-    "canon_commit": "54b8be9d18331a77c52fba61e05ef77ed589a517",
+    "canon_commit": "299c154b8f46b35fea10e02ba0dc107141fa8085",
     "ledger": "os/research_statements.json",
     "policy_standard": "VOS-AUTO-INTAKE-1"
   },
@@ -12,8 +12,8 @@
     "automatic_certification_authority": false
   },
   "stats": {
-    "kernels": 5,
-    "live": 5,
+    "kernels": 6,
+    "live": 6,
     "rolled_back": 0
   },
   "kernels": [
@@ -135,6 +135,30 @@
       "live_at": "2026-12-07T02:01:05Z",
       "rolled_back_at": null,
       "rollback": "python3 -m canon_core auto-intake rollback --function minimal-corridor-network",
+      "certification_authority": false
+    },
+    {
+      "function_id": "corridor-route-reliability",
+      "name": "Corridor route reliability: weakest link in series, best route in parallel",
+      "status": "LIVE",
+      "live": true,
+      "statement": "P6.SerialParallel",
+      "class": "B",
+      "strengthens": "minimal-corridor-network",
+      "decision_family": "restoration-design",
+      "doi": "10.5281/zenodo.24729040",
+      "research_run": "runs/2026-11-26_P6",
+      "statement_sha256": "a882c97873aba9a8589b820eb1d894b9ba79489c067a1a05bce8c070b76889e3",
+      "manifest_path": "research/corridor-route-reliability/function.json",
+      "manifest_sha256": "4ad224586c89551fc44b811b3138d4767d9916fcf5048f28359704760c03ba66",
+      "summary": "From per-link crossing probabilities of one corridor route and success probabilities of alternative routes, computes the route's serial success and the weakest link it never exceeds, the chance that at least one alternative succeeds and the best single route it never falls below, and, for two routes, whether the second route adds nothing.",
+      "boundary": "Exact arithmetic of the serial product and the parallel formula 1 - prod(1 - q) only. It does not establish any real crossing or route probability, that links are crossed independently, or that routes fail independently (shared links or a common disturbance break both formulas); it does not choose which link or route to invest in, account for cost, or say anything about population persistence. The inequalities are classical reliability facts, not a new result, and this is not empirical validation, Viridis review, certification, a credit, or a registry determination.",
+      "proven": "For crossing probabilities in [0,1]: a route's success (the product over its links) is never above any one link; for route success probabilities in [0,1], 1 - prod(1 - q) is at least every single route and at most 1; and for two routes p, q in [0,1], 1 - (1 - p)(1 - q) equals max(p, q) exactly when min(p, q) = 0 or max(p, q) = 1.",
+      "assumed": "Each link's crossing probability and each route's success probability are fixed numbers in [0,1] supplied by the user; route success is the product of link probabilities only if links are crossed independently, and the chance that at least one route succeeds is 1 - prod(1 - q) only if routes fail independently (no shared links or common disturbance). Neither independence assumption has been tested; the formulas are proven, not the field model.",
+      "empirical_validation": "NOT_VALIDATED",
+      "live_at": "2026-12-08T04:24:21Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function corridor-route-reliability",
       "certification_authority": false
     }
   ]
