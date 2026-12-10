@@ -2,7 +2,7 @@
   "standard": "VOS-CANON-AUTO-KERNELS-1",
   "source": {
     "repository": "https://github.com/jdhart81/viridis-canon",
-    "canon_commit": "299c154b8f46b35fea10e02ba0dc107141fa8085",
+    "canon_commit": "7da5cac159dc782e53dba870f0d3f22760c47830",
     "ledger": "os/research_statements.json",
     "policy_standard": "VOS-AUTO-INTAKE-1"
   },
@@ -12,8 +12,8 @@
     "automatic_certification_authority": false
   },
   "stats": {
-    "kernels": 6,
-    "live": 6,
+    "kernels": 7,
+    "live": 7,
     "rolled_back": 0
   },
   "kernels": [
@@ -159,6 +159,30 @@
       "live_at": "2026-12-08T04:24:21Z",
       "rolled_back_at": null,
       "rollback": "python3 -m canon_core auto-intake rollback --function corridor-route-reliability",
+      "certification_authority": false
+    },
+    {
+      "function_id": "corridor-single-failure-robustness",
+      "name": "Single-failure robust corridor network: does a plan survive losing any one corridor, and is it big enough to",
+      "status": "LIVE",
+      "live": true,
+      "statement": "P6.SingleFailureRobust",
+      "class": "B",
+      "strengthens": "minimal-corridor-network",
+      "decision_family": "restoration-design",
+      "doi": "10.5281/zenodo.24728931",
+      "research_run": "runs/2026-11-25_P6",
+      "statement_sha256": "f7c925574028357c3a83fa7e362b3bc76effd0c355f54bcd57c298bf8bd82c81",
+      "manifest_path": "research/corridor-single-failure-robustness/function.json",
+      "manifest_sha256": "4aaa7e6935af15a59d2b416ef2648a532d93892a9a6ea3cdb66c28bf60b0e2c2",
+      "summary": "For habitat patches joined by corridors, reports whether the network is connected, whether it stays connected after the loss of any one corridor, which corridors it cannot afford to lose, and, for two or more patches, the proven floor of n corridors for any such robust network and how many corridors the plan is short of it.",
+      "boundary": "Graph connectivity of the listed patches and corridors under the loss of one corridor at a time only. The floor of n corridors is necessary, not sufficient: a plan with n or more corridors need not survive a single loss, and on exactly two patches no simple network survives one. It does not establish anything about two or more simultaneous failures, the loss of a patch, corridor width, length, quality, cost or reliability, that any corridor is used by any species, that connectivity in this sense is enough for persistence, or which robust network is cheapest. It is classical graph theory, not a new result, and not empirical validation, Viridis review, certification, a credit, or a registry determination.",
+      "proven": "For any finite set of n >= 2 patches and any simple corridor network with m corridors: if the network is connected and stays connected after removing any one corridor, then m >= n, one corridor more than the n - 1 of a tree.",
+      "assumed": "Patches and corridors are only who-connects-to-whom: a failure removes exactly one whole corridor and nothing else; no corridor width, length, quality, cost, reliability or species use; a listed corridor is taken to connect its two patches; at most one corridor per pair of patches; the patch and corridor list supplied is the real plan.",
+      "empirical_validation": "NOT_VALIDATED",
+      "live_at": "2026-12-09T01:35:38Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function corridor-single-failure-robustness",
       "certification_authority": false
     }
   ]
