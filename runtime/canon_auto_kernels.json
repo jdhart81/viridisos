@@ -2,7 +2,7 @@
   "standard": "VOS-CANON-AUTO-KERNELS-1",
   "source": {
     "repository": "https://github.com/jdhart81/viridis-canon",
-    "canon_commit": "afebf14941c30ef1c39946ae6f60cb2f20e039a4",
+    "canon_commit": "e9588cd5af55b87aa1da1e1998214bc34abea9b2",
     "ledger": "os/research_statements.json",
     "policy_standard": "VOS-AUTO-INTAKE-1"
   },
