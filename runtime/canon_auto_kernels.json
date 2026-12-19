@@ -2,7 +2,7 @@
   "standard": "VOS-CANON-AUTO-KERNELS-1",
   "source": {
     "repository": "https://github.com/jdhart81/viridis-canon",
-    "canon_commit": "a163499d00510319eaac4b926963bd0d9b345a04",
+    "canon_commit": "82415786d47c2576c947b2ba448bc081b5cc028e",
     "ledger": "os/research_statements.json",
     "policy_standard": "VOS-AUTO-INTAKE-1"
   },
@@ -12,11 +12,35 @@
     "automatic_certification_authority": false
   },
   "stats": {
-    "kernels": 7,
-    "live": 7,
+    "kernels": 8,
+    "live": 8,
     "rolled_back": 0
   },
   "kernels": [
+    {
+      "function_id": "ghg-inventory-scope-partition",
+      "name": "GHG inventory: scope totals that add up to the total",
+      "status": "LIVE",
+      "live": true,
+      "statement": "P10.InventoryPartition",
+      "class": "A",
+      "strengthens": null,
+      "decision_family": "governance-coordination",
+      "doi": "10.5281/zenodo.25178581",
+      "research_run": "runs/2026-12-08_P10",
+      "statement_sha256": "84bb6f0fe49f2ebfa87e722c3627bdca2721ea5923e61e4965e0a2865f9931ff",
+      "manifest_path": "research/ghg-inventory-scope-partition/function.json",
+      "manifest_sha256": "3c12ae5d49d0bceb8e1e1573d32d1d3309e33ee48d46b9011d203a7b5ecabefb",
+      "summary": "Turns activity amounts and emission factors into an inventory total, its Scope 1, 2 and 3 totals (which add up exactly to the total), each activity's emissions, and the total in another unit, and says when the total is guaranteed nonnegative and monotone in the factors.",
+      "boundary": "Exact arithmetic of the amount-times-factor inventory only. It does not establish any emission factor, any activity datum, that a scope label is correct, that the inventory is complete or free of double counting, or that emissions are in fact linear in the amount (assumed, not tested); it is not empirical validation, Viridis review, assurance, a GHG Protocol or regulatory conformity finding, a credit, or a registry determination.",
+      "proven": "For any activities with real amounts and factors, the total (sum of amount times factor) equals the sum of its Scope 1, 2 and 3 totals, adds over disjoint sets of activities, scales by u when every factor is scaled by u, is nonnegative when amounts and factors are, and does not fall when factors rise if amounts are nonnegative.",
+      "assumed": "Each activity's emissions are its amount times a factor that does not depend on the amount; the amounts, factors and scope labels supplied are the real ones and each activity is listed once. This premise is untested.",
+      "empirical_validation": "NOT_VALIDATED",
+      "live_at": "2026-12-18T08:07:03Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function ghg-inventory-scope-partition",
+      "certification_authority": false
+    },
     {
       "function_id": "cascaded-recovery-virgin-share",
       "name": "Cascaded recovery: virgin share after several recovery stages",
