@@ -2,7 +2,7 @@
   "standard": "VOS-CANON-AUTO-KERNELS-1",
   "source": {
     "repository": "https://github.com/jdhart81/viridis-canon",
-    "canon_commit": "82415786d47c2576c947b2ba448bc081b5cc028e",
+    "canon_commit": "727a83b6c3bd982d522f9cc09baa0299a8216521",
     "ledger": "os/research_statements.json",
     "policy_standard": "VOS-AUTO-INTAKE-1"
   },
@@ -12,8 +12,8 @@
     "automatic_certification_authority": false
   },
   "stats": {
-    "kernels": 8,
-    "live": 8,
+    "kernels": 9,
+    "live": 9,
     "rolled_back": 0
   },
   "kernels": [
@@ -39,6 +39,30 @@
       "live_at": "2026-12-18T08:07:03Z",
       "rolled_back_at": null,
       "rollback": "python3 -m canon_core auto-intake rollback --function ghg-inventory-scope-partition",
+      "certification_authority": false
+    },
+    {
+      "function_id": "catchment-water-balance",
+      "name": "Catchment water balance: storage change, closure and the runoff bound",
+      "status": "LIVE",
+      "live": true,
+      "statement": "P11.WaterBalance",
+      "class": "A",
+      "strengthens": null,
+      "decision_family": "continuity-monitoring",
+      "doi": "10.5281/zenodo.25178646",
+      "research_run": "runs/2026-12-11_P11",
+      "statement_sha256": "ae3985eef6d9f020cb88dae069befadf18490b054073e8069aa3c18464a6357c",
+      "manifest_path": "research/catchment-water-balance/function.json",
+      "manifest_sha256": "e4d3a594187ea8b183c1146392cf0d05d94229c830927206941a404c3723de3f",
+      "summary": "Runs a catchment's storage forward from period precipitation, evaporation and runoff, reports the storage change and flux totals, and says when total runoff must equal precipitation minus evaporation and when it cannot exceed precipitation (runoff ratio at most 1).",
+      "boundary": "Exact arithmetic of the water-balance identity only. It does not establish any measured precipitation, evaporation, runoff or storage, does not estimate any term of the balance, and does not establish that the catchment is closed (no inter-basin transfer, groundwater flow past the gauge or abstraction), which is assumed and untested; it is not empirical validation, Viridis review, a hydrological model, a water-rights or allocation determination, a credit, or a registry determination.",
+      "proven": "For any real precipitation, evaporation, runoff and storage sequences with storage changing by precipitation minus evaporation minus runoff each period, the storage change over n periods is the sum of the net fluxes; unchanged storage forces total runoff to equal total precipitation minus total evaporation; and storage that did not fall together with nonnegative evaporation forces total runoff to be at most total precipitation, so the runoff ratio is at most 1 when precipitation is positive.",
+      "assumed": "The catchment is closed: it exchanges water only through precipitation, evaporation and runoff at the gauge (no inter-basin transfer, groundwater flow past the gauge or abstraction), and the period values supplied are the real ones in one unit. This premise is untested.",
+      "empirical_validation": "NOT_VALIDATED",
+      "live_at": "2026-12-19T08:04:57Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function catchment-water-balance",
       "certification_authority": false
     },
     {
