@@ -2,7 +2,7 @@
   "standard": "VOS-CANON-AUTO-KERNELS-1",
   "source": {
     "repository": "https://github.com/jdhart81/viridis-canon",
-    "canon_commit": "671be61c685be8f389708d1b7c371398c193b0eb",
+    "canon_commit": "22cf58f1c95f8727d00270c1b6fd17dd5581a950",
     "ledger": "os/research_statements.json",
     "policy_standard": "VOS-AUTO-INTAKE-1"
   },
@@ -12,8 +12,8 @@
     "automatic_certification_authority": false
   },
   "stats": {
-    "kernels": 9,
-    "live": 9,
+    "kernels": 10,
+    "live": 10,
     "rolled_back": 0
   },
   "kernels": [
@@ -63,6 +63,30 @@
       "live_at": "2026-12-19T08:04:57Z",
       "rolled_back_at": null,
       "rollback": "python3 -m canon_core auto-intake rollback --function catchment-water-balance",
+      "certification_authority": false
+    },
+    {
+      "function_id": "nitrogen-carbon-ceiling",
+      "name": "Nitrogen ceiling on carbon gain: the most carbon added nitrogen can buy",
+      "status": "LIVE",
+      "live": true,
+      "statement": "P12.StoichiometricCeiling",
+      "class": "A",
+      "strengthens": null,
+      "decision_family": "restoration-design",
+      "doi": "10.5281/zenodo.25178675",
+      "research_run": "runs/2026-12-12_P12",
+      "statement_sha256": "9568fea86f0864df3d97287d12d42110631ca8da78b9f67c1595dbed4cc07197",
+      "manifest_path": "research/nitrogen-carbon-ceiling/function.json",
+      "manifest_sha256": "2b30c5d0e992694f7e3a923e4577a5752be0e7accccf52d2df778e966cf41373",
+      "summary": "Computes a stand's carbon gain as the smaller of its carbon potential and C:N ratio times available nitrogen, the gain after adding nitrogen, the extra carbon and its proven ceiling r times the added nitrogen, and says whether the stand is nitrogen-limited (every added unit carries r units of carbon) or saturated (added nitrogen gives nothing).",
+      "boundary": "Exact arithmetic of the fixed-ratio, sharp-minimum model only. It does not establish any real C:N ratio, nitrogen stock, carbon potential, nitrogen delivery or retention, or carbon outcome; it does not establish that the ratio stays fixed when nitrogen supply changes or that growth has no co-limitation, which are assumed and untested; it is not empirical validation, Viridis review, a fertilisation recommendation, a credit, or a registry determination.",
+      "proven": "For a C:N ratio r > 0, nitrogen N >= 0, carbon potential Cpot >= 0 and added nitrogen d >= 0, with carbon gain defined as min(Cpot, r * N): the gain is at most r * N and at most Cpot; adding d raises it by between 0 and r * d; if r * (N + d) <= Cpot it rises by exactly r * d; and if Cpot <= r * N it does not rise at all.",
+      "assumed": "New biomass is built at a fixed C:N ratio that does not change with nitrogen supply, and carbon gain is the sharp minimum of r times nitrogen and the carbon potential set by the other limits, with no co-limitation. Both premises are untested, and the ratio, nitrogen and carbon potential supplied are taken as the real ones.",
+      "empirical_validation": "NOT_VALIDATED",
+      "live_at": "2026-12-20T08:07:56Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function nitrogen-carbon-ceiling",
       "certification_authority": false
     },
     {
