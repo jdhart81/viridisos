@@ -2,7 +2,7 @@
   "standard": "VOS-CANON-AUTO-KERNELS-1",
   "source": {
     "repository": "https://github.com/jdhart81/viridis-canon",
-    "canon_commit": "22cf58f1c95f8727d00270c1b6fd17dd5581a950",
+    "canon_commit": "2248a61ede7e5e5413c0c68ea245dce214ae0dab",
     "ledger": "os/research_statements.json",
     "policy_standard": "VOS-AUTO-INTAKE-1"
   },
@@ -12,8 +12,8 @@
     "automatic_certification_authority": false
   },
   "stats": {
-    "kernels": 10,
-    "live": 10,
+    "kernels": 11,
+    "live": 11,
     "rolled_back": 0
   },
   "kernels": [
@@ -39,6 +39,30 @@
       "live_at": "2026-12-18T08:07:03Z",
       "rolled_back_at": null,
       "rollback": "python3 -m canon_core auto-intake rollback --function ghg-inventory-scope-partition",
+      "certification_authority": false
+    },
+    {
+      "function_id": "budyko-fu-evaporative-fraction",
+      "name": "Fu's Budyko curve: long-term evaporative fraction and its supply and energy limits",
+      "status": "LIVE",
+      "live": true,
+      "statement": "P11.BudykoFu",
+      "class": "A",
+      "strengthens": null,
+      "decision_family": "continuity-monitoring",
+      "doi": "10.5281/zenodo.25473952",
+      "research_run": "runs/2026-12-20_P11",
+      "statement_sha256": "3713c5ac3642ea713f3c4fafdd963a4520f0330d5d5f263ab1d3b08a8c56e58d",
+      "manifest_path": "research/budyko-fu-evaporative-fraction/function.json",
+      "manifest_sha256": "8fd25b00526bc20525293ebebd9ef369f81ec55f078df80cff0f0c1d002cf049",
+      "summary": "Evaluates Fu's form of the Budyko curve at a catchment's aridity index and Fu parameter, giving the long-term evaporative fraction E/P, its complement 1 - E/P, and the Budyko limit min(1, aridity index) that the fraction never exceeds.",
+      "boundary": "Real analysis of one formula only, evaluated in floating point. It does not establish that any catchment follows Fu's curve, any value of the aridity index or of w, that w stays constant, or how land cover (forest or otherwise) changes w; it does not establish that the catchment is closed or that its long-term storage change is negligible, which is what reading 1 - E/P as runoff needs. These premises are assumed and untested. It is not empirical validation, Viridis review, a hydrological model calibration, a water-rights or allocation determination, a credit, or a registry determination.",
+      "proven": "For every real aridity index phi >= 0 and parameter w >= 1, Fu's evaporative fraction 1 + phi - (1 + phi^w)^(1/w) is nonnegative, at most phi (energy limit) and at most 1 (supply limit); at w = 1 it is 0 for every phi >= 0.",
+      "assumed": "The catchment's long-term mean evaporative fraction follows Fu's curve at its aridity index with one catchment-specific w >= 1 that stays constant over the record, and the catchment is closed (no inter-basin transfer, groundwater flow past the gauge or abstraction), so that 1 minus the evaporative fraction is its long-term runoff share. Both premises are untested; the kernel does not estimate phi or w.",
+      "empirical_validation": "NOT_VALIDATED",
+      "live_at": "2026-12-21T08:19:09Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function budyko-fu-evaporative-fraction",
       "certification_authority": false
     },
     {
