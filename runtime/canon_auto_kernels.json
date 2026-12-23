@@ -2,7 +2,7 @@
   "standard": "VOS-CANON-AUTO-KERNELS-1",
   "source": {
     "repository": "https://github.com/jdhart81/viridis-canon",
-    "canon_commit": "37bbdaa8f01da20d8298442dd9331f9c4feeda37",
+    "canon_commit": "6094000b7a9e460fe2a6a129ba9ab0e7a3df1e88",
     "ledger": "os/research_statements.json",
     "policy_standard": "VOS-AUTO-INTAKE-1"
   },
@@ -12,8 +12,8 @@
     "automatic_certification_authority": false
   },
   "stats": {
-    "kernels": 11,
-    "live": 11,
+    "kernels": 12,
+    "live": 12,
     "rolled_back": 0
   },
   "kernels": [
@@ -111,6 +111,30 @@
       "live_at": "2026-12-20T08:07:56Z",
       "rolled_back_at": null,
       "rollback": "python3 -m canon_core auto-intake rollback --function nitrogen-carbon-ceiling",
+      "certification_authority": false
+    },
+    {
+      "function_id": "commons-dilemma-free-riding",
+      "name": "Commons dilemma: free-rider gain and cooperation gain in a linear shared pool",
+      "status": "LIVE",
+      "live": true,
+      "statement": "P13.CommonsDilemma",
+      "class": "A",
+      "strengthens": null,
+      "decision_family": "governance-coordination",
+      "doi": "10.5281/zenodo.25473671",
+      "research_run": "runs/2026-12-14_P13",
+      "statement_sha256": "b699668e53a073a85f38ea98377ae89a8e4314839731931f27c76d7e21fbad9a",
+      "manifest_path": "research/commons-dilemma-free-riding/function.json",
+      "manifest_sha256": "380f82091cba56e0bd340040dfe34bd3a4364c5edff1aa117a2b494cfe224449",
+      "summary": "Evaluates the linear public-goods game for a shared pool: each member's payoff for a given contribution profile, the payoff after dropping their own contribution to 0 or raising it to the full endowment, the per-unit private loss 1 - r/n of contributing, and the payoffs when everyone or nobody contributes.",
+      "boundary": "Exact arithmetic of the linear public-goods game only. It does not establish that any real co-op's returns are linear in the pool, any value of the multiplier or endowment, that the per-unit private return r/n is below one in practice, or how real members behave: repeated interaction, communication, trust, norms, sanctions, matching rules and unequal endowments are not modelled. These premises are assumed and untested. It does not predict contributions or recommend a governance rule or payment scheme, and it is not empirical validation, Viridis review, a legal or fairness determination, a credit, or a registry determination.",
+      "proven": "For every n >= 2 members, multiplier 1 < r < n and endowment e > 0, with payoff_i = e - x_i + (r/n) * sum x_j: raising one member's contribution by d >= 0 from a feasible profile, others fixed, lowers that member's payoff by exactly d * (1 - r/n); a member contributing x_i > 0 strictly gains by dropping to 0; everyone contributing e gives each member r * e, nobody contributing gives each e, and e < r * e.",
+      "assumed": "Members' material returns follow the linear pooled-return payoff with a constant multiplier and no diminishing returns or threshold; in the real co-op the private return per unit r/n is below one while the group return r exceeds one; and members choose once, for their own material payoff, without repeated play, communication, norms or sanctions. All three premises are untested; the kernel does not estimate r, e or any member's behaviour.",
+      "empirical_validation": "NOT_VALIDATED",
+      "live_at": "2026-12-22T02:15:11Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function commons-dilemma-free-riding",
       "certification_authority": false
     },
     {
