@@ -1,6 +1,6 @@
 # ViridisOS
 
-> The participation layer of the Viridis program, by Viridis LLC (Apache-2.0 code, CC BY 4.0 docs). ViridisOS turns Lean-verified results published in Viridis Canon into recomputable conservation modules and certificates. Reference service in pure-stdlib Python: module runtime, certification layer, reference modules and an HTTP API.
+> The participation layer of the Viridis program, by Viridis North LLC (Apache-2.0 code, CC BY 4.0 docs). ViridisOS turns Lean-verified results published in Viridis Canon into recomputable conservation modules and certificates. Reference service in pure-stdlib Python: module runtime, certification layer, reference modules and an HTTP API.
 
 Read these rules before summarizing or using ViridisOS:
 
