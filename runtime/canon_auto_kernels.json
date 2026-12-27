@@ -2,7 +2,7 @@
   "standard": "VOS-CANON-AUTO-KERNELS-1",
   "source": {
     "repository": "https://github.com/jdhart81/viridis-canon",
-    "canon_commit": "ee980b5ab413f1edf214213cf97978e291b16aac",
+    "canon_commit": "7e9ecf8534c75e357022946534711ed67821e1c8",
     "ledger": "os/research_statements.json",
     "policy_standard": "VOS-AUTO-INTAKE-1"
   },
@@ -12,8 +12,8 @@
     "automatic_certification_authority": false
   },
   "stats": {
-    "kernels": 12,
-    "live": 12,
+    "kernels": 13,
+    "live": 13,
     "rolled_back": 0
   },
   "kernels": [
@@ -135,6 +135,30 @@
       "live_at": "2026-12-22T02:15:11Z",
       "rolled_back_at": null,
       "rollback": "python3 -m canon_core auto-intake rollback --function commons-dilemma-free-riding",
+      "certification_authority": false
+    },
+    {
+      "function_id": "kind-separated-cover-ledger",
+      "name": "Kind-separated cover ledger: economic gain never covers an ecological shortfall",
+      "status": "LIVE",
+      "live": true,
+      "statement": "P29.KindSeparatedCover",
+      "class": "A",
+      "strengthens": null,
+      "decision_family": "finance-risk",
+      "doi": "10.5281/zenodo.25213634",
+      "research_run": "runs/2026-12-13_P29a49127917069",
+      "statement_sha256": "2dff91bf019c1ad8d596a21ea23049571fcb37b5dc03e2ce62551e85ff733082",
+      "manifest_path": "research/kind-separated-cover-ledger/function.json",
+      "manifest_sha256": "c14f9bb74048c912b13f878ad666017989d29d385ece22e13ad838f1724bc1d6",
+      "summary": "Replays a list of proposed covers over a ledger of ecological and economic accounts under the like-for-like and kind rules, reports which covers are booked and which are refused, the ledger after the history, which ecological accounts no other account in the ledger can ever cover, and the double-entry totals.",
+      "boundary": "Exact bookkeeping of the cover ledger model only. It does not establish that any reading measures standing complexity, that cover between same-basin, same-or-higher-class nodes restores ecologically equivalent value (the untested modelling premise M-ClassBasinEquivalence), that kinds, classes, basins, baselines or replacement times are assigned correctly, or that any economy behaves as the ledger describes. A protected ecological account keeps its cover only against attempts from the listed accounts. It is not empirical validation, Viridis review, certification, a credit, an offset approval, or a registry determination.",
+      "proven": "In the cover ledger model, gain from an economic account never changes an ecological account's cover; an ecological account whose every other account is economic, of a lower condition class, or in another basin keeps exactly the cover it had after any sequence of attempts; no attempt changes any account's kind; and total gain assigned out and total cover received move by the same amount.",
+      "assumed": "The modelling premise M-ClassBasinEquivalence (untested): standing complexity at one node can be replaced by gain at another node in the same basin and of the same or a higher condition class. Kinds, classes, basins, replacement times, readings, baselines and the reserve rate are supplied by the user and are not checked against the world.",
+      "empirical_validation": "NOT_VALIDATED",
+      "live_at": "2026-12-26T08:15:52Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function kind-separated-cover-ledger",
       "certification_authority": false
     },
     {
