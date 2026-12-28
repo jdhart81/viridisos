@@ -2,7 +2,7 @@
   "standard": "VOS-CANON-AUTO-KERNELS-1",
   "source": {
     "repository": "https://github.com/jdhart81/viridis-canon",
-    "canon_commit": "69bc20c4e812967d70c14acb63157cd703dca358",
+    "canon_commit": "146211f203d1b85aace5fffbf448d9b739dc9a64",
     "ledger": "os/research_statements.json",
     "policy_standard": "VOS-AUTO-INTAKE-1"
   },
@@ -12,8 +12,8 @@
     "automatic_certification_authority": false
   },
   "stats": {
-    "kernels": 14,
-    "live": 14,
+    "kernels": 15,
+    "live": 15,
     "rolled_back": 0
   },
   "kernels": [
@@ -183,6 +183,30 @@
       "live_at": "2026-12-27T08:17:50Z",
       "rolled_back_at": null,
       "rollback": "python3 -m canon_core auto-intake rollback --function like-for-like-cover-ledger",
+      "certification_authority": false
+    },
+    {
+      "function_id": "standing-ratchet-recognition",
+      "name": "Standing ratchet: only gain that persists is recognised",
+      "status": "LIVE",
+      "live": true,
+      "statement": "P29.StandingRatchet",
+      "class": "A",
+      "strengthens": null,
+      "decision_family": "finance-risk",
+      "doi": "10.5281/zenodo.25178715",
+      "research_run": "runs/2026-12-12_P29a49020653945",
+      "statement_sha256": "22fa411f3e75fc1118704cbbbbb6e65f6b54a016617cff300bff652e983a7c5b",
+      "manifest_path": "research/standing-ratchet-recognition/function.json",
+      "manifest_sha256": "d0dd17ed41ae04d3d96251219dc80d1d53d0e800f92ba060154dc7b783c0bc8e",
+      "summary": "Replays one node's period readings from its baseline under the Standing Ledger rule and reports the level a funder may recognise, the high-water mark, the recognised gain above the baseline, the per-period ceiling bound and a period-by-period trace.",
+      "boundary": "Exact arithmetic of the Standing Ledger recursion only. It does not establish that any reading measures standing complexity or is true, that a level which persisted for V periods will last, that V or the ceiling are set well, or anything about any ecosystem. It does not start from a node part-way through a history: every run starts at the baseline. The recognised gain is what the rule recognises, not a measured ecological gain. It is not empirical validation, Viridis review, certification, a credit, an offset approval, or a registry determination.",
+      "proven": "In the Standing Ledger recursion over whole numbers, after any history the recognised level stays between the baseline and the high-water mark; if no reading exceeds the baseline, both the recognised level and the high-water mark stay at the baseline whatever the path; a period raises the recognised level only when its window of the last V + 1 effective readings is full and every reading in it is at or above the new level; whenever the window is full its minimum is recognised; and under a ceiling of c per period the high-water mark is at most the baseline plus c times the number of periods.",
+      "assumed": "Nothing about the world is proven. The readings, the baseline, the persistence window V and the ceiling are supplied by the user and are not checked; the kernel assumes each reading is a whole-number measure of the node's standing complexity and that a missing period should count as no gain. Whether any reading measures ecological complexity, or whether V periods of persistence mean a gain will last, is outside the statement.",
+      "empirical_validation": "NOT_VALIDATED",
+      "live_at": "2026-12-28T08:12:22Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function standing-ratchet-recognition",
       "certification_authority": false
     },
     {
