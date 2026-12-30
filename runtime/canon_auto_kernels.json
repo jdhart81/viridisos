@@ -2,7 +2,7 @@
   "standard": "VOS-CANON-AUTO-KERNELS-1",
   "source": {
     "repository": "https://github.com/jdhart81/viridis-canon",
-    "canon_commit": "dade355deaabf5675d58fc1cdde62dce9294695d",
+    "canon_commit": "04afefb047fe5a1d5111f00a8c5388807b962182",
     "ledger": "os/research_statements.json",
     "policy_standard": "VOS-AUTO-INTAKE-1"
   },
@@ -12,8 +12,8 @@
     "automatic_certification_authority": false
   },
   "stats": {
-    "kernels": 15,
-    "live": 15,
+    "kernels": 16,
+    "live": 16,
     "rolled_back": 0
   },
   "kernels": [
@@ -87,6 +87,30 @@
       "live_at": "2026-12-19T08:04:57Z",
       "rolled_back_at": null,
       "rollback": "python3 -m canon_core auto-intake rollback --function catchment-water-balance",
+      "certification_authority": false
+    },
+    {
+      "function_id": "forest-pool-carbon-nitrogen",
+      "name": "Forest pool stoichiometry: carbon held by pool and the carbon effect of moving nitrogen",
+      "status": "LIVE",
+      "live": true,
+      "statement": "P12.PoolStoichiometry",
+      "class": "A",
+      "strengthens": null,
+      "decision_family": "restoration-design",
+      "doi": "10.5281/zenodo.25719001",
+      "research_run": "runs/2026-12-21_P12",
+      "statement_sha256": "1e0206883300b3eb7e8b452167f764e5f75df0fcf8fdd3fa7acb27d65e5303aa",
+      "manifest_path": "research/forest-pool-carbon-nitrogen/function.json",
+      "manifest_sha256": "d6dc7f4543ad74b56d72752c714b3a1fd3c3fb5eab2b2d7bf566bc03450a323d",
+      "summary": "Computes the carbon held by pools (wood, foliage, litter, soil) as the sum of each pool's C:N ratio times its nitrogen, its proven bound at the largest ratio times total nitrogen, and the exact carbon change, (r_to - r_from) times the amount, when nitrogen is moved from one pool to another.",
+      "boundary": "Exact arithmetic of the fixed-ratio pool model only. It does not establish any real C:N ratio, pool size, nitrogen stock or carbon stock; it does not establish whether, how fast, or how much nitrogen actually moves between pools, or that a pool's ratio stays fixed when nitrogen is added or removed, which is assumed and untested; it never checks that a pool keeps nonnegative nitrogen after the move; it is not empirical validation, Viridis review, a fertilisation or management recommendation, a credit, or a registry determination.",
+      "proven": "For pools with nitrogen N_i and C:N ratios r_i, with carbon held defined as the sum of r_i * N_i: if every N_i >= 0 and 0 <= r_i <= rmax, the carbon held is between 0 and rmax times the total nitrogen; and for two distinct pools lo and hi and any real amount delta, moving delta of nitrogen from lo to hi changes the carbon held by exactly (r_hi - r_lo) * delta.",
+      "assumed": "Each pool holds carbon at a C:N ratio that does not change when nitrogen is added to or removed from it, so nitrogen gained by a pool adds carbon at that pool's existing ratio. This premise is untested, and the pool nitrogen and ratios supplied are taken as the real ones; nothing is assumed or shown about whether, or how fast, nitrogen actually moves between pools.",
+      "empirical_validation": "NOT_VALIDATED",
+      "live_at": "2026-12-29T03:09:27Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function forest-pool-carbon-nitrogen",
       "certification_authority": false
     },
     {
