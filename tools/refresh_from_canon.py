@@ -13,6 +13,8 @@ Invariants (tests/test_canon_auto_kernels.py):
   R2 every kernel carries its boundary, what is proven, what is assumed, its rollback,
      and certification_authority false; none is called product-ready
   R3 deterministic: the same canon commit gives byte-identical output
+  R4 "nodes" is the canon's own register (python3 -m canon_core nodes show), copied whole; a canon
+     without one leaves the file as it was before nodes existed
 """
 
 from __future__ import annotations
@@ -22,6 +24,7 @@ import hashlib
 import json
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 STANDARD = "VOS-CANON-AUTO-KERNELS-1"
@@ -36,6 +39,17 @@ def _json(path: Path):
 def _commit(canon: Path) -> str:
     out = subprocess.run(["git", "-C", str(canon), "rev-parse", "HEAD"], capture_output=True, text=True)
     return out.stdout.strip()
+
+
+def node_register(canon: Path) -> dict | None:
+    """R4: every canon result as a decision, building-block or evidence node."""
+    if not (canon / "os" / "evidence.json").is_file():
+        return None
+    out = subprocess.run([sys.executable, "-B", "-m", "canon_core", "nodes", "show"], cwd=canon,
+                         capture_output=True, text=True)
+    if out.returncode:
+        raise ValueError(f"the canon could not list its nodes: {out.stderr.strip()[-400:]}")
+    return json.loads(out.stdout)
 
 
 def build(canon: Path, canon_commit: str) -> dict:
@@ -85,7 +99,7 @@ def build(canon: Path, canon_commit: str) -> dict:
             "rollback": entry["rollback"],
             "certification_authority": False,
         })
-    return {
+    document = {
         "standard": STANDARD,
         "source": {"repository": "https://github.com/jdhart81/viridis-canon", "canon_commit": canon_commit,
                    "ledger": "os/research_statements.json", "policy_standard": policy["standard"]},
@@ -95,6 +109,10 @@ def build(canon: Path, canon_commit: str) -> dict:
                   "rolled_back": sum(k["status"] == "ROLLED_BACK" for k in kernels)},
         "kernels": kernels,
     }
+    nodes = node_register(canon)
+    if nodes is not None:
+        document["nodes"] = nodes
+    return document
 
 
 def main() -> int:

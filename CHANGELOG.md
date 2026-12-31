@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `GET /nodes` serves every canon result as a node: decisions, building blocks and
+  the data tests that support or contradict a decision node's assumptions.
 - Preview and certify API responses now carry a `share` block beside the
   result: the open source link, how anyone can verify or recompute it for free,
   and where to run their own. It sits outside the certificate, so nothing that
