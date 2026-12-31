@@ -2,7 +2,7 @@
   "standard": "VOS-CANON-AUTO-KERNELS-1",
   "source": {
     "repository": "https://github.com/jdhart81/viridis-canon",
-    "canon_commit": "04afefb047fe5a1d5111f00a8c5388807b962182",
+    "canon_commit": "0408269589c2778c5a838ae4802903c6be35fb4e",
     "ledger": "os/research_statements.json",
     "policy_standard": "VOS-AUTO-INTAKE-1"
   },
@@ -12,8 +12,8 @@
     "automatic_certification_authority": false
   },
   "stats": {
-    "kernels": 16,
-    "live": 16,
+    "kernels": 17,
+    "live": 17,
     "rolled_back": 0
   },
   "kernels": [
@@ -159,6 +159,30 @@
       "live_at": "2026-12-22T02:15:11Z",
       "rolled_back_at": null,
       "rollback": "python3 -m canon_core auto-intake rollback --function commons-dilemma-free-riding",
+      "certification_authority": false
+    },
+    {
+      "function_id": "proportional-benefit-share",
+      "name": "Proportional benefit sharing: co-op shares, budget balance and the keep-whole condition",
+      "status": "LIVE",
+      "live": true,
+      "statement": "P13.ProportionalShare",
+      "class": "A",
+      "strengthens": null,
+      "decision_family": "governance-coordination",
+      "doi": "10.5281/zenodo.25719039",
+      "research_run": "runs/2026-12-23_P13",
+      "statement_sha256": "1e3b491bbbef9988d2d47dae8be2cbddfebe51aa6240812cc15e8637cead80de",
+      "manifest_path": "research/proportional-benefit-share/function.json",
+      "manifest_sha256": "ccb91f82ab8ad9ce7382c31770cce8ae1f530031885b95e1d56ca7bdf899a41b",
+      "summary": "Splits a co-op's earned value among its members in proportion to their recorded contributions, reports that the shares add up to the value, and reports whether the value covers total contributions, the condition under which every member gets back at least what they put in.",
+      "boundary": "Exact arithmetic of the proportional sharing rule only. It does not establish that contributions and value can be measured in one unit in a real co-op, that the recorded contributions capture all of what members put in (land, labour, forgone use), that members regard proportional shares as fair, or that any co-op, payment scheme or social outcome works. These premises are assumed and untested. The rule ignores need and any effort not counted in the contributions. It does not recommend proportional sharing over other rules, and it is not empirical validation, Viridis review, a legal or fairness determination, a credit, or a registry determination.",
+      "proven": "For any n members with contributions c_j >= 0, total C = sum c_j > 0, and value V >= 0, the proportional shares V * c_i / C add up to exactly V; a member with c_i <= c_j receives no more than member j; and if C <= V, every member receives at least c_i.",
+      "assumed": "Contributions and the co-op's value can be measured in one common unit, and each recorded contribution counts all that member's relevant inputs (land, labour, forgone use). Both premises are untested; the kernel does not measure contributions or value, and the rule ignores need and any effort not counted in c. It says nothing about whether members regard the shares as fair.",
+      "empirical_validation": "NOT_VALIDATED",
+      "live_at": "2026-12-30T01:44:46Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function proportional-benefit-share",
       "certification_authority": false
     },
     {
