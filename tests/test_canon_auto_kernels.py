@@ -3,6 +3,7 @@
   R1 every canon ledger entry with a function appears once; live here exactly when live there
   R2 each kernel carries boundary, proven, assumed, rollback; no certification authority
   R3 the same canon commit gives byte-identical output
+  R4 the canon's node register is copied whole, and a canon without one adds nothing
 """
 
 from __future__ import annotations
@@ -102,6 +103,34 @@ def test_output_is_deterministic():  # R3
     canon = _canon(["LIVE", "ENTERED"])
     try:
         assert json.dumps(build(canon, COMMIT)) == json.dumps(build(canon, COMMIT))
+    finally:
+        shutil.rmtree(canon, ignore_errors=True)
+
+
+def test_node_register_is_copied_whole_and_served():  # R4
+    canon = _canon(["LIVE"])
+    register = {"schema": "viridis-os-nodes-1", "boundary": "b", "building_block": [], "waiting": [], "held": [],
+                "decision": [{"id": "kernel-0", "kind": "decision", "assumption_label": "ASSUMPTION_CONTRADICTED"}],
+                "evidence": [{"id": "r.C1", "kind": "evidence", "outcome": "CONTRADICTED", "bears_on": ["kernel-0"]}]}
+    try:
+        assert "nodes" not in build(canon, COMMIT)
+        (canon / "os" / "evidence.json").write_text("{}", encoding="utf-8")
+        (canon / "canon_core").mkdir()
+        (canon / "canon_core" / "__init__.py").write_text("", encoding="utf-8")
+        (canon / "canon_core" / "__main__.py").write_text(f"import json\nprint(json.dumps({register!r}))\n", encoding="utf-8")
+        doc = build(canon, COMMIT)
+        assert doc["nodes"] == register
+        path = canon / "list.json"
+        path.write_text(json.dumps(doc), encoding="utf-8")
+        service = ViridisOSService(ModuleRegistry(), auto_kernels=CanonAutoKernels(path))
+        assert dispatch(service, "GET", "/nodes", None) == (200, register)
+        doc["nodes"]["evidence"][0]["kind"] = "decision"
+        path.write_text(json.dumps(doc), encoding="utf-8")
+        try:
+            CanonAutoKernels(path)
+            raise AssertionError("expected a refusal")
+        except ValueError as error:
+            assert "evidence node" in str(error)
     finally:
         shutil.rmtree(canon, ignore_errors=True)
 

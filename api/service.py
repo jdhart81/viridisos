@@ -8,6 +8,7 @@ Endpoints:
   GET  /modules
   GET  /research-kernels
   GET  /auto-kernels              kernels the canon entered from PROVEN engine results
+  GET  /nodes                     every canon result as a decision, building-block or evidence node
   POST /modules/{id}/preview      {inputs}
   POST /modules/{id}/certify      {subject, inputs}
   POST /certificates/verify       {certificate_id, module_id, inputs}
@@ -122,6 +123,10 @@ def dispatch(service: ViridisOSService, method: str, path: str, body: Optional[d
 
         if method == "GET" and path == "/auto-kernels":
             return 200, service.list_auto_kernels()
+
+        if method == "GET" and path == "/nodes":
+            nodes = service.auto_kernels.nodes()
+            return (200, nodes) if nodes is not None else (404, {"error": "no node register in this canon release"})
 
         if method == "GET" and path == "/standard":
             return 200, service.standard()

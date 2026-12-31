@@ -36,6 +36,13 @@ class CanonAutoKernels:
                 raise ValueError(f"{row['function_id']}: auto kernels carry no certification authority")
             if row["live"] != (row["status"] == "LIVE"):
                 raise ValueError(f"{row['function_id']}: live flag disagrees with status {row['status']}")
+        nodes = payload.get("nodes")
+        if nodes is not None:
+            if nodes.get("schema") != "viridis-os-nodes-1" or not nodes.get("boundary"):
+                raise ValueError("invalid canon node register")
+            for kind in ("decision", "building_block", "evidence"):
+                if any(n.get("kind") != kind or not n.get("id") for n in nodes[kind]):
+                    raise ValueError(f"invalid {kind} node")
         self._payload = payload
 
     def kernels(self) -> list[dict]:
@@ -43,6 +50,10 @@ class CanonAutoKernels:
 
     def live(self) -> list[dict]:
         return [k for k in self._payload["kernels"] if k["live"]]
+
+    def nodes(self) -> dict | None:
+        """The canon's register of every result as a node, or None before the canon has one."""
+        return json.loads(json.dumps(self._payload.get("nodes")))
 
     def as_dict(self) -> dict:
         return json.loads(json.dumps(self._payload))

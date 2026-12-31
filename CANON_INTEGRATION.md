@@ -45,5 +45,9 @@ run, DOI, boundary, what is proven and what is assumed, and its one-step rollbac
 to write a list that disagrees with the canon's live list (`os/core.json` and `os/admissions.json`),
 and no kernel here carries certification authority. `tests/test_canon_auto_kernels.py` holds R1-R3.
 
+`GET /nodes` serves the canon's register of every result as a node: decision nodes, building blocks, and evidence
+nodes (tests on data, passed or failed) with the decision nodes they bear on. It is copied whole from the canon and
+answers 404 until the canon release has one. A label about an assumption is not field validation.
+
 The catalog registry above (`runtime/canon_kernel_registry.json`) is not refreshed by this step:
 it is pinned to the 120-record catalog its bindings were reviewed against.
