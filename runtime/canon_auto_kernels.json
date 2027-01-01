@@ -2,7 +2,7 @@
   "standard": "VOS-CANON-AUTO-KERNELS-1",
   "source": {
     "repository": "https://github.com/jdhart81/viridis-canon",
-    "canon_commit": "0408269589c2778c5a838ae4802903c6be35fb4e",
+    "canon_commit": "16c4e223a988d2307f179fc754435f929e9434e4",
     "ledger": "os/research_statements.json",
     "policy_standard": "VOS-AUTO-INTAKE-1"
   },
@@ -425,5 +425,1009 @@
       "rollback": "python3 -m canon_core auto-intake rollback --function corridor-single-failure-robustness",
       "certification_authority": false
     }
-  ]
+  ],
+  "nodes": {
+    "boundary": "A node's calculation is checked. A label about its assumptions covers the data they were tested on and is not field validation of the kernel.",
+    "building_block": [
+      {
+        "doi": "10.5281/zenodo.23886028",
+        "id": "P1.BitQuad",
+        "kind": "building_block",
+        "lean_path": "lean/ViridisStatements/P1/BitQuad.lean",
+        "proof_sha256": "328a9a292c6c09accf3439cb81f2fce20d97efa7ee1eeb8a9acc9d72e6d3c77f",
+        "run_dir": "runs/2026-10-28_P1",
+        "statement_sha256": "cd3cdeba48f67f9545fb6945c87037893aa98b018922d3d0b7220cc389c98e23",
+        "why_not_a_decision": "Rung L1 of the P1 lemma ladder (bit-quad Euler formula); used inside P1.Bridge, no standalone buyer decision."
+      },
+      {
+        "doi": "10.5281/zenodo.24281796",
+        "id": "P1.Bridge",
+        "kind": "building_block",
+        "lean_path": "lean/ViridisStatements/P1/Bridge.lean",
+        "proof_sha256": "ae3490865be63f9fc80518f96e5e9c0aa618e951d6fd7f3689e963144385a2af",
+        "run_dir": "runs/2026-11-10_P1",
+        "statement_sha256": "66038622a8193e494604720c398024984bc7346b3101cf7a36e65276cda6171d",
+        "why_not_a_decision": "Rung L3 of the P1 lemma ladder (enclosed 4-components = C8 - chi on any finite raster); pure raster topology that by its run's own account does not discharge FaceCount, so it gives no standalone buyer decision and does not yet back the firebreak circuit-rank planner."
+      },
+      {
+        "doi": "10.5281/zenodo.24281787",
+        "id": "P1.Insertion",
+        "kind": "building_block",
+        "lean_path": "lean/ViridisStatements/P1/Insertion.lean",
+        "proof_sha256": "e31434107d76a387f2bd47d3752511581084d3195b2563373ad279fbc907d670",
+        "run_dir": "runs/2026-11-09_P1",
+        "statement_sha256": "800bd9b9fec5033192b40a9d02dae8abf5c15195b3e2b6f2a1c438a7ab08c734",
+        "why_not_a_decision": "Rung L2 of the P1 lemma ladder (inductive step for P1.Bridge); no standalone buyer decision."
+      },
+      {
+        "doi": "10.5281/zenodo.25473701",
+        "id": "P27.BitBudget",
+        "kind": "building_block",
+        "lean_path": "lean/ViridisStatements/P27/BitBudget.lean",
+        "proof_sha256": "1a73cf8d831e2f69f7f9781b9c99277b9244f7137160aebba88601faff224212",
+        "run_dir": "runs/2026-12-15_P27",
+        "statement_sha256": "1573000790b8f535bc36eaa280d9fce5d5ada57f7c402c2c9e128f8fb9e3952e",
+        "why_not_a_decision": "It proves only that n*eps <= E gives n <= E/eps for a bit-erasure energy floor eps, which is real-division arithmetic about computing with no conservation buyer decision in any family."
+      },
+      {
+        "doi": "10.5281/zenodo.24456129",
+        "id": "P5.CompensationUnderCeiling",
+        "kind": "building_block",
+        "lean_path": "lean/ViridisStatements/P5/CompensationUnderCeiling.lean",
+        "proof_sha256": "f45607f8fb00d673f1f735412818e940a4c1b4490aa50b0c54d9c3190055d764",
+        "run_dir": "runs/2026-11-19_P5",
+        "statement_sha256": "ff09ca9eb882869dcbff84346866ae7b501114797ce2a5f97865260552ab763b",
+        "why_not_a_decision": "Corrects the historical no_finite_compensation prose by separating four algebraic facts about the capacity P*D/C of the Intelligence Bound, which stays a conjecture; a correction with no standalone buyer decision."
+      },
+      {
+        "doi": "10.5281/zenodo.24281822",
+        "id": "P5.UnrestrictedBoundFalse",
+        "kind": "building_block",
+        "lean_path": "lean/ViridisStatements/P5/UnrestrictedBoundFalse.lean",
+        "proof_sha256": "3f0110cc26b85d009881440a831c81d1ba092cd48135db5ca43685c1e855ba24",
+        "run_dir": "runs/2026-11-14_P5",
+        "statement_sha256": "3b83eb37905660e3db1cc68c54e476f4ac5c450b245cec4675195f9cc2e0a95d",
+        "why_not_a_decision": "Shows a historical formal postulate is false as written; no buyer decision. The Intelligence Bound itself stays a conjecture."
+      }
+    ],
+    "counts": {
+      "building_block": 6,
+      "decision": 37,
+      "evidence": 14,
+      "held": 2,
+      "proven_statements": 43,
+      "waiting": 11
+    },
+    "decision": [
+      {
+        "assumption_label": "NOT_REVIEWED",
+        "assumption_label_text": "Its assumptions are not in the research record's review.",
+        "assumptions": [],
+        "id": "mutualist",
+        "kind": "decision",
+        "name": "Mutualist — natural-capital risk-premium pricing",
+        "statements": [],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "ASSUMPTIONS_SUPPORTED",
+        "assumption_label_text": "Every assumption held up in a test on real data. That covers the data tested, not every site. 2 other tests of them gave no clear answer.",
+        "assumptions": [
+          {
+            "evidence": "SUPPORTED",
+            "id": "M-Nucleation",
+            "kind": "modelling",
+            "tests": [
+              "2026-11-26_P6.C2",
+              "2026-12-13_P2.C2",
+              "2026-12-26_P2.C2"
+            ],
+            "text": "A planted cluster of n trees on degraded land has establishment free energy G = -dmu*n + a*sigma*n^(2/3) with constant positive dmu, a and sigma (classical nucleation), so clusters below the critical size n* = (2*a*sigma/(3*dmu))^3 shrink and clusters above it grow."
+          }
+        ],
+        "id": "restoration",
+        "kind": "decision",
+        "name": "Restoration — nucleation planting design (critical cluster size n* + go/no-go)",
+        "statements": [
+          "P2.Restoration"
+        ],
+        "unclear_tests": [
+          "2026-11-26_P6.C2",
+          "2026-12-13_P2.C2"
+        ]
+      },
+      {
+        "assumption_label": "PARTLY_SUPPORTED",
+        "assumption_label_text": "Some assumptions held up in a test on real data; the others are untested. 2 other tests of them gave no clear answer.",
+        "assumptions": [
+          {
+            "evidence": "SUPPORTED",
+            "id": "M-Nucleation",
+            "kind": "modelling",
+            "tests": [
+              "2026-11-26_P6.C2",
+              "2026-12-13_P2.C2",
+              "2026-12-26_P2.C2"
+            ],
+            "text": "A planted cluster of n trees on degraded land has establishment free energy G = -dmu*n + a*sigma*n^(2/3) with constant positive dmu, a and sigma (classical nucleation), so clusters below the critical size n* = (2*a*sigma/(3*dmu))^3 shrink and clusters above it grow."
+          },
+          {
+            "evidence": "UNTESTED",
+            "id": "M-SeedYield",
+            "kind": "modelling",
+            "tests": [],
+            "text": "Established canopy per seed equals C/n*, with the canopy per established nucleus C constant over the range of drive and edge hostility compared."
+          }
+        ],
+        "id": "afforestation",
+        "kind": "decision",
+        "name": "Afforestation — seeding efficiency and the 8× edge-hostility lever",
+        "statements": [
+          "P2.Afforestation"
+        ],
+        "unclear_tests": [
+          "2026-11-26_P6.C2",
+          "2026-12-13_P2.C2"
+        ]
+      },
+      {
+        "assumption_label": "UNTESTED",
+        "assumption_label_text": "Its assumptions have not had a clear test on real data.",
+        "assumptions": [
+          {
+            "evidence": "UNTESTED",
+            "id": "M-QuadraticStewards",
+            "kind": "modelling",
+            "tests": [],
+            "text": "Each steward's local cost is (a_i/2)*(x_i - b_i)^2 with a_i positive, and each steward answers a broadcast price by minimising that cost plus price times effort."
+          }
+        ],
+        "id": "harmonization",
+        "kind": "decision",
+        "name": "Harmonization — single-price coordination toward a shared target",
+        "statements": [
+          "P2.Harmonization"
+        ],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "UNTESTED",
+        "assumption_label_text": "Its assumptions have not had a clear test on real data.",
+        "assumptions": [
+          {
+            "evidence": "UNTESTED",
+            "id": "M-TwoPoolLinear",
+            "kind": "modelling",
+            "tests": [],
+            "text": "Across repeated disturbance-recovery cycles, living and durable carbon follow the linear map L' = a*L + r*D, D' = p*L + d*D with coefficients that are the same in every cycle, a and d in [0,1) and r, p positive."
+          }
+        ],
+        "id": "carbon-continuity",
+        "kind": "decision",
+        "name": "Carbon Continuity — wildfire recovery threshold diagnostic",
+        "statements": [
+          "P2.CarbonContinuity"
+        ],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "UNTESTED",
+        "assumption_label_text": "Its assumptions have not had a clear test on real data.",
+        "assumptions": [
+          {
+            "evidence": "UNTESTED",
+            "id": "M-HasteNeglect",
+            "kind": "modelling",
+            "tests": [],
+            "text": "The cost per unit time of monitoring a site at interval t is h/t + n*t with constant positive haste cost h and neglect cost n."
+          }
+        ],
+        "id": "tempo",
+        "kind": "decision",
+        "name": "Tempo — stewardship cadence",
+        "statements": [
+          "P2.Tempo"
+        ],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "NOT_REVIEWED",
+        "assumption_label_text": "Its assumptions are not in the research record's review.",
+        "assumptions": [],
+        "id": "shared-channel-coverage",
+        "kind": "decision",
+        "name": "Shared-channel coverage audit",
+        "statements": [],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "NOT_REVIEWED",
+        "assumption_label_text": "Its assumptions are not in the research record's review.",
+        "assumptions": [],
+        "id": "invariance-capacity",
+        "kind": "decision",
+        "name": "Forbidden-proxy information capacity audit",
+        "statements": [],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "NOT_REVIEWED",
+        "assumption_label_text": "Its assumptions are not in the research record's review.",
+        "assumptions": [],
+        "id": "precautionary-capacity",
+        "kind": "decision",
+        "name": "Moment-robust precautionary capacity certificate",
+        "statements": [],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "NOT_REVIEWED",
+        "assumption_label_text": "Its assumptions are not in the research record's review.",
+        "assumptions": [],
+        "id": "reciprocity-corridor",
+        "kind": "decision",
+        "name": "Bilateral-benefit reciprocity corridor",
+        "statements": [],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "NOT_REVIEWED",
+        "assumption_label_text": "Its assumptions are not in the research record's review.",
+        "assumptions": [],
+        "id": "anytime-change",
+        "kind": "decision",
+        "name": "Anytime monitoring change certificate",
+        "statements": [],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "NOT_REVIEWED",
+        "assumption_label_text": "Its assumptions are not in the research record's review.",
+        "assumptions": [],
+        "id": "seed-source-bottleneck",
+        "kind": "decision",
+        "name": "Seed-source bottleneck certificate",
+        "statements": [],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "NOT_REVIEWED",
+        "assumption_label_text": "Its assumptions are not in the research record's review.",
+        "assumptions": [],
+        "id": "switching-hysteresis",
+        "kind": "decision",
+        "name": "Directional switching hysteresis certificate",
+        "statements": [],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "NOT_REVIEWED",
+        "assumption_label_text": "Its assumptions are not in the research record's review.",
+        "assumptions": [],
+        "id": "shadow-price-capacity",
+        "kind": "decision",
+        "name": "Inverse-square shadow-price and capacity planner",
+        "statements": [],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "NOT_REVIEWED",
+        "assumption_label_text": "Its assumptions are not in the research record's review.",
+        "assumptions": [],
+        "id": "multi-ring-alignment-capacity",
+        "kind": "decision",
+        "name": "Multi-ring alignment capacity audit",
+        "statements": [],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "NOT_REVIEWED",
+        "assumption_label_text": "Its assumptions are not in the research record's review.",
+        "assumptions": [],
+        "id": "symbiotic-surplus",
+        "kind": "decision",
+        "name": "Symbiotic reciprocity and surplus audit",
+        "statements": [],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "UNTESTED",
+        "assumption_label_text": "Its assumptions have not had a clear test on real data.",
+        "assumptions": [
+          {
+            "evidence": "UNTESTED",
+            "id": "P-LandauerLearning",
+            "kind": "physical",
+            "tests": [],
+            "text": "A real decision process acquiring predictive information at rate I (in the module's units) at temperature T dissipates power of at least I*kB*T*ln 2."
+          }
+        ],
+        "id": "decision-information-capacity",
+        "kind": "decision",
+        "name": "Decision-information capacity audit",
+        "statements": [
+          "P2.DecisionInformationCapacity"
+        ],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "UNTESTED",
+        "assumption_label_text": "Its assumptions have not had a clear test on real data.",
+        "assumptions": [
+          {
+            "evidence": "UNTESTED",
+            "id": "M-QuadraticRetrofitBenefit",
+            "kind": "modelling",
+            "tests": [],
+            "text": "A site's net benefit from retrofit effort share x in [0,1] is b x - (q/2) x^2 - lambda c x with constant b, c and q > 0, so that marginal benefit falls linearly in effort over the whole range."
+          }
+        ],
+        "id": "thermodynamic-economic-allocation",
+        "kind": "decision",
+        "name": "Ecological-thermodynamic capital allocation",
+        "statements": [
+          "P2.EcologicalAllocation"
+        ],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "NOT_REVIEWED",
+        "assumption_label_text": "Its assumptions are not in the research record's review.",
+        "assumptions": [],
+        "id": "pcs-reliability-derivative-eq-pivotal-probability",
+        "kind": "decision",
+        "name": "Corridor priority — which corridor link to protect first",
+        "statements": [],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "NOT_REVIEWED",
+        "assumption_label_text": "Its assumptions are not in the research record's review.",
+        "assumptions": [],
+        "id": "dswc-tv-range-certificate",
+        "kind": "decision",
+        "name": "D-Score robustness — does a parcel ranking survive disputed weights",
+        "statements": [],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "NO_OPEN_ASSUMPTIONS",
+        "assumption_label_text": "Proved, with no assumption about the world left open by the review.",
+        "assumptions": [],
+        "id": "loop-mass-balance",
+        "kind": "decision",
+        "name": "Loop mass balance: virgin input and secondary stock in a one-material recovery loop",
+        "statements": [
+          "P3.LoopMassBalance"
+        ],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "NO_OPEN_ASSUMPTIONS",
+        "assumption_label_text": "Proved, with no assumption about the world left open by the review.",
+        "assumptions": [],
+        "id": "cascaded-recovery-virgin-share",
+        "kind": "decision",
+        "name": "Cascaded recovery: virgin share after several recovery stages",
+        "statements": [
+          "P3.CascadedRecovery"
+        ],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "NO_OPEN_ASSUMPTIONS",
+        "assumption_label_text": "Proved, with no assumption about the world left open by the review.",
+        "assumptions": [],
+        "id": "cyclic-symbiosis-product-condition",
+        "kind": "decision",
+        "name": "Cyclic symbiosis: can a ring of partners all gain from passing flows around?",
+        "statements": [
+          "P3.CyclicSymbiosis"
+        ],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "NO_OPEN_ASSUMPTIONS",
+        "assumption_label_text": "Proved, with no assumption about the world left open by the review.",
+        "assumptions": [],
+        "id": "recovery-work-floor",
+        "kind": "decision",
+        "name": "Recovery work floor: minimum fresh supply to reach a target once recovered supply is counted",
+        "statements": [
+          "P3.RecoveryWorkFloor"
+        ],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "NO_OPEN_ASSUMPTIONS",
+        "assumption_label_text": "Proved, with no assumption about the world left open by the review.",
+        "assumptions": [],
+        "id": "minimal-corridor-network",
+        "kind": "decision",
+        "name": "Minimal corridor network: is a connected plan as lean as it can be, and which corridors are critical",
+        "statements": [
+          "P6.MinimalNetwork"
+        ],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "UNTESTED",
+        "assumption_label_text": "Its assumptions have not had a clear test on real data.",
+        "assumptions": [
+          {
+            "evidence": "UNTESTED",
+            "id": "M-IndependentLinks",
+            "kind": "modelling",
+            "tests": [],
+            "text": "An animal's success in crossing each link of a corridor route is independent of its success on the other links, so route success probability equals the product of per-link crossing probabilities."
+          },
+          {
+            "evidence": "UNTESTED",
+            "id": "M-IndependentRoutes",
+            "kind": "modelling",
+            "tests": [
+              "2026-12-04_P2.C1"
+            ],
+            "text": "Alternative corridor routes between two patches fail independently (no shared links or common disturbance), so the probability that at least one succeeds equals 1 minus the product of their failure probabilities."
+          }
+        ],
+        "id": "corridor-route-reliability",
+        "kind": "decision",
+        "name": "Corridor route reliability: weakest link in series, best route in parallel",
+        "statements": [
+          "P6.SerialParallel"
+        ],
+        "unclear_tests": [
+          "2026-12-04_P2.C1"
+        ]
+      },
+      {
+        "assumption_label": "NO_OPEN_ASSUMPTIONS",
+        "assumption_label_text": "Proved, with no assumption about the world left open by the review.",
+        "assumptions": [],
+        "id": "corridor-single-failure-robustness",
+        "kind": "decision",
+        "name": "Single-failure robust corridor network: does a plan survive losing any one corridor, and is it big enough to",
+        "statements": [
+          "P6.SingleFailureRobust"
+        ],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "ASSUMPTION_CONTRADICTED",
+        "assumption_label_text": "At least one assumption failed a test on real data.",
+        "assumptions": [
+          {
+            "evidence": "CONTRADICTED",
+            "id": "M-LinearEmissionFactor",
+            "kind": "modelling",
+            "tests": [
+              "2026-12-21_P12.C2"
+            ],
+            "text": "The emissions of each activity in an inventory are proportional to its activity amount with a factor that does not depend on the amount, so that total emissions equal the sum of amount times factor."
+          }
+        ],
+        "id": "ghg-inventory-scope-partition",
+        "kind": "decision",
+        "name": "GHG inventory: scope totals that add up to the total",
+        "statements": [
+          "P10.InventoryPartition"
+        ],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "ASSUMPTIONS_SUPPORTED",
+        "assumption_label_text": "Every assumption held up in a test on real data. That covers the data tested, not every site.",
+        "assumptions": [
+          {
+            "evidence": "SUPPORTED",
+            "id": "M-ClosedCatchment",
+            "kind": "physical",
+            "tests": [
+              "2026-12-23_P13.C3"
+            ],
+            "text": "The catchment exchanges water only through precipitation, evaporation and runoff at the gauge (no inter-basin transfer, groundwater flow past the gauge or abstraction), so its measured storage change equals P - E - Q in every period."
+          }
+        ],
+        "id": "catchment-water-balance",
+        "kind": "decision",
+        "name": "Catchment water balance: storage change, closure and the runoff bound",
+        "statements": [
+          "P11.WaterBalance"
+        ],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "UNTESTED",
+        "assumption_label_text": "Its assumptions have not had a clear test on real data.",
+        "assumptions": [
+          {
+            "evidence": "UNTESTED",
+            "id": "M-FixedCN",
+            "kind": "empirical",
+            "tests": [],
+            "text": "New biomass in a stand is built at a carbon-to-nitrogen ratio r that does not change when the stand's nitrogen supply changes."
+          },
+          {
+            "evidence": "UNTESTED",
+            "id": "M-LiebigMin",
+            "kind": "modelling",
+            "tests": [],
+            "text": "A stand's carbon gain equals the minimum of r times available nitrogen and a carbon potential set by the other limits, so it rises one-for-one (times r) with nitrogen until a sharp kink and is flat beyond it, with no co-limitation."
+          }
+        ],
+        "id": "nitrogen-carbon-ceiling",
+        "kind": "decision",
+        "name": "Nitrogen ceiling on carbon gain: the most carbon added nitrogen can buy",
+        "statements": [
+          "P12.StoichiometricCeiling"
+        ],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "ASSUMPTIONS_SUPPORTED",
+        "assumption_label_text": "Every assumption held up in a test on real data. That covers the data tested, not every site.",
+        "assumptions": [
+          {
+            "evidence": "SUPPORTED",
+            "id": "E-FuCurve",
+            "kind": "empirical",
+            "tests": [
+              "2026-12-25_P2.C2"
+            ],
+            "text": "A catchment's long-term mean evaporative fraction E/P equals 1 + phi - (1 + phi^w)^(1/w) at its aridity index phi = E0/P, for a single catchment-specific w >= 1 that stays constant over the record."
+          },
+          {
+            "evidence": "SUPPORTED",
+            "id": "M-ClosedCatchment",
+            "kind": "physical",
+            "tests": [
+              "2026-12-23_P13.C3"
+            ],
+            "text": "The catchment exchanges water only through precipitation, evaporation and runoff at the gauge (no inter-basin transfer, groundwater flow past the gauge or abstraction), so its measured storage change equals P - E - Q in every period."
+          }
+        ],
+        "id": "budyko-fu-evaporative-fraction",
+        "kind": "decision",
+        "name": "Fu's Budyko curve: long-term evaporative fraction and its supply and energy limits",
+        "statements": [
+          "P11.BudykoFu"
+        ],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "UNTESTED",
+        "assumption_label_text": "Its assumptions have not had a clear test on real data.",
+        "assumptions": [
+          {
+            "evidence": "UNTESTED",
+            "id": "M-LinearPooledReturn",
+            "kind": "modelling",
+            "tests": [],
+            "text": "A co-op member's material return is their endowment minus their contribution plus an equal share r/n of the pooled contributions, multiplied by a constant r, with no diminishing returns or threshold in the pool."
+          },
+          {
+            "evidence": "UNTESTED",
+            "id": "M-MPCRBelowOne",
+            "kind": "empirical",
+            "tests": [],
+            "text": "In real shared-land or carbon co-ops, the private return to a member from one unit contributed (r/n) is below one, while the group return r exceeds one."
+          },
+          {
+            "evidence": "UNTESTED",
+            "id": "M-OneShotSelfInterest",
+            "kind": "modelling",
+            "tests": [],
+            "text": "Members choose contributions once, to maximise their own material payoff, without repeated interaction, communication, norms or sanctions changing their incentives."
+          }
+        ],
+        "id": "commons-dilemma-free-riding",
+        "kind": "decision",
+        "name": "Commons dilemma: free-rider gain and cooperation gain in a linear shared pool",
+        "statements": [
+          "P13.CommonsDilemma"
+        ],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "UNTESTED",
+        "assumption_label_text": "Its assumptions have not had a clear test on real data.",
+        "assumptions": [
+          {
+            "evidence": "UNTESTED",
+            "id": "M-ClassBasinEquivalence",
+            "kind": "modelling",
+            "tests": [],
+            "text": "A node's standing complexity can be replaced by gain at another node in the same basin and of the same or a higher condition class, so cover between such nodes restores ecologically equivalent value."
+          }
+        ],
+        "id": "kind-separated-cover-ledger",
+        "kind": "decision",
+        "name": "Kind-separated cover ledger: economic gain never covers an ecological shortfall",
+        "statements": [
+          "P29.KindSeparatedCover"
+        ],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "UNTESTED",
+        "assumption_label_text": "Its assumptions have not had a clear test on real data.",
+        "assumptions": [
+          {
+            "evidence": "UNTESTED",
+            "id": "M-ClassBasinEquivalence",
+            "kind": "modelling",
+            "tests": [],
+            "text": "A node's standing complexity can be replaced by gain at another node in the same basin and of the same or a higher condition class, so cover between such nodes restores ecologically equivalent value."
+          }
+        ],
+        "id": "like-for-like-cover-ledger",
+        "kind": "decision",
+        "name": "Like-for-like cover ledger: covers are booked like for like and the books balance",
+        "statements": [
+          "P29.LikeForLikeCover"
+        ],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "NO_OPEN_ASSUMPTIONS",
+        "assumption_label_text": "Proved, with no assumption about the world left open by the review.",
+        "assumptions": [],
+        "id": "standing-ratchet-recognition",
+        "kind": "decision",
+        "name": "Standing ratchet: only gain that persists is recognised",
+        "statements": [
+          "P29.StandingRatchet"
+        ],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "UNTESTED",
+        "assumption_label_text": "Its assumptions have not had a clear test on real data.",
+        "assumptions": [
+          {
+            "evidence": "UNTESTED",
+            "id": "M-PoolFixedCN",
+            "kind": "modelling",
+            "tests": [],
+            "text": "Each ecosystem pool (wood, foliage, litter, soil) holds carbon at a C:N ratio that does not change when nitrogen is added to or removed from it, so nitrogen gained by a pool adds carbon at that pool's existing ratio."
+          }
+        ],
+        "id": "forest-pool-carbon-nitrogen",
+        "kind": "decision",
+        "name": "Forest pool stoichiometry: carbon held by pool and the carbon effect of moving nitrogen",
+        "statements": [
+          "P12.PoolStoichiometry"
+        ],
+        "unclear_tests": []
+      },
+      {
+        "assumption_label": "UNTESTED",
+        "assumption_label_text": "Its assumptions have not had a clear test on real data.",
+        "assumptions": [
+          {
+            "evidence": "UNTESTED",
+            "id": "M-CommensurableContributions",
+            "kind": "modelling",
+            "tests": [],
+            "text": "Each member's input to a community co-op and the co-op's earned value can be measured in one common unit, so that 'value at least total contributions' means the co-op returned at least what members put in."
+          },
+          {
+            "evidence": "UNTESTED",
+            "id": "M-ContributionCapturesInput",
+            "kind": "modelling",
+            "tests": [],
+            "text": "The recorded contribution c_i of each co-op member counts all that member's relevant inputs (land, labour, forgone use), so that paying in proportion to c_i pays in proportion to what was actually put in."
+          }
+        ],
+        "id": "proportional-benefit-share",
+        "kind": "decision",
+        "name": "Proportional benefit sharing: co-op shares, budget balance and the keep-whole condition",
+        "statements": [
+          "P13.ProportionalShare"
+        ],
+        "unclear_tests": []
+      }
+    ],
+    "evidence": [
+      {
+        "assumptions": [],
+        "bears_on": [],
+        "claim": "Running the frozen registered P1C v1.4 script (code/run_test.py, unchanged, via code/rerun_p1c.py) on the registered input files gives, for the registered primary test (H2, definition B, model M2R): n = 11,314 ignitions, beta = 0.0531 (0.05313557) log10 final fire size per log10 compartment area, max(two-way, year-clustered) SE = 0.0120, registered interval beta +/- 2.53 x max SE = [0.0228, 0.0835], decision SUPPORTED under the frozen rule (SUPPORTED iff beta - C2 x max SE > 0), and pre-specified reading REPLICATED. The script's input check against the registered FREEZE.json passed (inputs_ver",
+        "date": "2026-11-12",
+        "doi": "10.5281/zenodo.24281803",
+        "id": "2026-11-12_P4.C1",
+        "kind": "evidence",
+        "outcome": "REPRODUCED",
+        "outcome_text": "an earlier result was reproduced",
+        "plan": null,
+        "registered_before_the_data": false,
+        "run_dir": "runs/2026-11-12_P4"
+      },
+      {
+        "assumptions": [
+          "M-Nucleation"
+        ],
+        "bears_on": [
+          "afforestation",
+          "restoration"
+        ],
+        "claim": "Run of the registered plan P6-NucleationIslandSize on the Zenodo 4731126 file tree_recruits-2007-2013.csv: the frozen analysis returns NOT_ESTIMABLE (0 island sites found). The frozen code reads a column named 'Treat' while the file's column is 'Trt', so no rows are classified; the verdict is uninformative about M-Nucleation.",
+        "date": "2026-11-26",
+        "doi": "10.5281/zenodo.24729040",
+        "id": "2026-11-26_P6.C2",
+        "kind": "evidence",
+        "outcome": "INCONCLUSIVE",
+        "outcome_text": "the test gave no clear answer",
+        "plan": "P6-NucleationIslandSize",
+        "registered_before_the_data": true,
+        "run_dir": "runs/2026-11-26_P6"
+      },
+      {
+        "assumptions": [
+          "M-IndependentRoutes"
+        ],
+        "bears_on": [
+          "corridor-route-reliability"
+        ],
+        "claim": "Registered plan P12-IndependentRoutesUnderpasses (tests premise M-IndependentRoutes), run unchanged on the 20 Goldingay et al. (2022) underpass detection-history files (Zenodo 6622285): 32 eligible underpass pairs, BH-significant dependence in 15.6% of pairs, n-weighted mean phi 0.133; the frozen decision rule returns NOT_SUPPORTED (neither SUPPORTED nor CONTRADICTED). Three files were skipped by the frozen parser.",
+        "date": "2026-12-04",
+        "doi": null,
+        "id": "2026-12-04_P2.C1",
+        "kind": "evidence",
+        "outcome": "INCONCLUSIVE",
+        "outcome_text": "the test gave no clear answer",
+        "plan": "P12-IndependentRoutesUnderpasses",
+        "registered_before_the_data": true,
+        "run_dir": "runs/2026-12-04_P2"
+      },
+      {
+        "assumptions": [
+          "M-LevinsMeanField"
+        ],
+        "bears_on": [],
+        "claim": "Running the frozen analysis of preregistered plan P10-LevinsHydrillaDistance on the Hydrilla rock-pool data (Zenodo 11403781, All_Data.csv) gives verdict CONTRADICTED: within survey rounds, the odds that an empty pool is colonised by its next survey fall with distance to the nearest occupied pool (slope -1.35 per log10(1+distance m), 95% CI [-1.82, -0.88], odds ratio 0.26 per tenfold distance, LRT p = 1.1e-8; 3283 informative trials, 177 colonisations, 25 rounds). This bears against the global-dispersal clause of premise M-LevinsMeanField in this system.",
+        "date": "2026-12-09",
+        "doi": "10.5281/zenodo.25178596",
+        "id": "2026-12-09_P9.C2",
+        "kind": "evidence",
+        "outcome": "CONTRADICTED",
+        "outcome_text": "the test contradicted the assumption",
+        "plan": "P10-LevinsHydrillaDistance",
+        "registered_before_the_data": true,
+        "run_dir": "runs/2026-12-09_P9"
+      },
+      {
+        "assumptions": [
+          "M-ConstantInputRate"
+        ],
+        "bears_on": [],
+        "claim": "The pre-registered analysis P8-SOCConstantInput, run unchanged on SOC_content_data.csv (Zenodo 15609417; Longs Tours trial, Belgium, 1959-2021), returns SUPPORTED for premise M-ConstantInputRate: in all 4 constant-management treatments (RE, RR, RR+CC, CM), a one-shift steady-state model is not strongly preferred over a single geometric approach (dBIC = -3.93, -3.93, -4.33, 0.46; none above 10, all at most 2).",
+        "date": "2026-12-11",
+        "doi": "10.5281/zenodo.25178646",
+        "id": "2026-12-11_P11.C2",
+        "kind": "evidence",
+        "outcome": "SUPPORTED",
+        "outcome_text": "the test supported the assumption",
+        "plan": "P8-SOCConstantInput",
+        "registered_before_the_data": true,
+        "run_dir": "runs/2026-12-11_P11"
+      },
+      {
+        "assumptions": [],
+        "bears_on": [],
+        "claim": "Registered plan P12-NucleationIslandSize, run unchanged on the downloaded Zahawi et al. tree-recruit file, returns NOT_ESTIMABLE: the frozen script requires a column named 'Treat' but the file's header names it 'Trt', so no data were analysed and the verdict bears on nothing in premise M-Nucleation.",
+        "date": "2026-12-12",
+        "doi": null,
+        "id": "2026-12-12_P29a49010241305.C1",
+        "kind": "evidence",
+        "outcome": "REPRODUCED",
+        "outcome_text": "an earlier result was reproduced",
+        "plan": null,
+        "registered_before_the_data": false,
+        "run_dir": "runs/2026-12-12_P29a49010241305"
+      },
+      {
+        "assumptions": [],
+        "bears_on": [],
+        "claim": "Registered plan P12-NucleationIslandSize, run unchanged on the downloaded Zahawi et al. tree-recruit file (sha256 b35a35bb...d861f), returns NOT_ESTIMABLE: the frozen script requires a column named 'Treat' but the file's header names it 'Trt', so no data were analysed and the verdict bears on nothing in premise M-Nucleation.",
+        "date": "2026-12-12",
+        "doi": "10.5281/zenodo.25178715",
+        "id": "2026-12-12_P29a49020653945.C2",
+        "kind": "evidence",
+        "outcome": "REPRODUCED",
+        "outcome_text": "an earlier result was reproduced",
+        "plan": null,
+        "registered_before_the_data": false,
+        "run_dir": "runs/2026-12-12_P29a49020653945"
+      },
+      {
+        "assumptions": [],
+        "bears_on": [],
+        "claim": "Registered plan P12-NucleationIslandSize, run unchanged on the downloaded Zahawi et al. tree-recruit file, returns NOT_ESTIMABLE: the frozen script requires a column named 'Treat' but the file's header names it 'Trt', so no data were analysed and the verdict bears on nothing in premise M-Nucleation.",
+        "date": "2026-12-12",
+        "doi": "10.5281/zenodo.25213583",
+        "id": "2026-12-12_P29a49020690968.C2",
+        "kind": "evidence",
+        "outcome": "REPRODUCED",
+        "outcome_text": "an earlier result was reproduced",
+        "plan": null,
+        "registered_before_the_data": false,
+        "run_dir": "runs/2026-12-12_P29a49020690968"
+      },
+      {
+        "assumptions": [
+          "M-Nucleation"
+        ],
+        "bears_on": [
+          "afforestation",
+          "restoration"
+        ],
+        "claim": "The registered P12-NucleationIslandSize analysis, run unchanged on the registered Zenodo file tree_recruits-2007-2013.csv, returns NOT_ESTIMABLE: the file's treatment column is headed 'Trt' and the frozen parser requires 'Treat', so no header row is found. This verdict says nothing about the nucleation premise.",
+        "date": "2026-12-13",
+        "doi": "10.5281/zenodo.25213629",
+        "id": "2026-12-13_P2.C2",
+        "kind": "evidence",
+        "outcome": "INCONCLUSIVE",
+        "outcome_text": "the test gave no clear answer",
+        "plan": "P12-NucleationIslandSize",
+        "registered_before_the_data": true,
+        "run_dir": "runs/2026-12-13_P2"
+      },
+      {
+        "assumptions": [
+          "E-PowerLawSAR"
+        ],
+        "bears_on": [],
+        "claim": "The preregistered analysis P9-CaribbeanHerpSAR (premise E-PowerLawSAR), run unchanged on the registered Zenodo files, returns the verdict NOT_ESTIMABLE with reason 'no usable clade rows': bank names are title case in the bank file and lower case in the richness file, so the exact-string join of the frozen code matches no rows. The run bears neither for nor against the premise.",
+        "date": "2026-12-19",
+        "doi": "10.5281/zenodo.25473889",
+        "id": "2026-12-19_P8.C2",
+        "kind": "evidence",
+        "outcome": "INCONCLUSIVE",
+        "outcome_text": "the test gave no clear answer",
+        "plan": "P9-CaribbeanHerpSAR",
+        "registered_before_the_data": true,
+        "run_dir": "runs/2026-12-19_P8"
+      },
+      {
+        "assumptions": [
+          "M-LinearEmissionFactor"
+        ],
+        "bears_on": [
+          "ghg-inventory-scope-partition"
+        ],
+        "claim": "Pre-registered plan P11-LinearEmissionFactorCEMS, run unchanged on EPA CAMPD daily data for Indiana 2020 (Zenodo 10.5281/zenodo.15047648): 54 eligible fossil units, median elasticity of daily CO2 with respect to gross load 0.899 (IQR 0.799-0.934), 48% of units within 0.10 of 1; |median - 1| = 0.101 > 0.10, so the plan's verdict is CONTRADICTED (narrowly) for premise M-LinearEmissionFactor in this activity class, state and year.",
+        "date": "2026-12-21",
+        "doi": "10.5281/zenodo.25719001",
+        "id": "2026-12-21_P12.C2",
+        "kind": "evidence",
+        "outcome": "CONTRADICTED",
+        "outcome_text": "the test contradicted the assumption",
+        "plan": "P11-LinearEmissionFactorCEMS",
+        "registered_before_the_data": true,
+        "run_dir": "runs/2026-12-21_P12"
+      },
+      {
+        "assumptions": [
+          "M-ClosedCatchment"
+        ],
+        "bears_on": [
+          "budyko-fu-evaporative-fraction",
+          "catchment-water-balance"
+        ],
+        "claim": "Preregistered plan P2-ClosedCatchmentCAMELS (tests M-ClosedCatchment), run unchanged on the CAMELS attribute files from Zenodo record 15529996: of 670 valid catchments, 6 (5 import, 1 export) violate long-term closure beyond the 10% tolerance (share 0.009); the script's verdict is SUPPORTED. This bears on near-natural US catchments and the long-term consequence of the premise only.",
+        "date": "2026-12-23",
+        "doi": "10.5281/zenodo.25719039",
+        "id": "2026-12-23_P13.C3",
+        "kind": "evidence",
+        "outcome": "SUPPORTED",
+        "outcome_text": "the test supported the assumption",
+        "plan": "P2-ClosedCatchmentCAMELS",
+        "registered_before_the_data": true,
+        "run_dir": "runs/2026-12-23_P13"
+      },
+      {
+        "assumptions": [
+          "E-FuCurve"
+        ],
+        "bears_on": [
+          "budyko-fu-evaporative-fraction"
+        ],
+        "claim": "The preregistered test P27-FuCurveCAMELS of premise E-FuCurve, run unchanged on the CAMELS (US) attribute tables, returns SUPPORTED: 6 of 670 catchments (0.9%) violate the Budyko limits by more than 0.05; for 89.6% of 655 fitted catchments the observed precipitation elasticity of streamflow is within 50% of the fixed-w Fu prediction; Spearman correlation 0.595.",
+        "date": "2026-12-25",
+        "doi": "10.5281/zenodo.25719117",
+        "id": "2026-12-25_P2.C2",
+        "kind": "evidence",
+        "outcome": "SUPPORTED",
+        "outcome_text": "the test supported the assumption",
+        "plan": "P27-FuCurveCAMELS",
+        "registered_before_the_data": true,
+        "run_dir": "runs/2026-12-25_P2"
+      },
+      {
+        "assumptions": [
+          "M-Nucleation"
+        ],
+        "bears_on": [
+          "afforestation",
+          "restoration"
+        ],
+        "claim": "The preregistered test P12-NucleationIslandSize2 of premise M-Nucleation, run unchanged on the Zahawi et al. Coto Brus recruit file (Zenodo 4731126), returns SUPPORTED: over 13 sites with both small and large planted islands, the median within-site difference in per-capita log growth of live recruits (2007 to 2013, large minus small) is 0.84, one-sided exact Wilcoxon p = 0.021 (opposite direction p = 0.98).",
+        "date": "2026-12-26",
+        "doi": "10.5281/zenodo.25728904",
+        "id": "2026-12-26_P2.C2",
+        "kind": "evidence",
+        "outcome": "SUPPORTED",
+        "outcome_text": "the test supported the assumption",
+        "plan": "P12-NucleationIslandSize2",
+        "registered_before_the_data": true,
+        "run_dir": "runs/2026-12-26_P2"
+      }
+    ],
+    "held": [
+      {
+        "assumptions": [
+          "M-LinearEmissionFactor"
+        ],
+        "reason": "an assumption it rests on failed a test on real data",
+        "statement": "P10.FactorInterval"
+      },
+      {
+        "assumptions": [
+          "M-LevinsMeanField"
+        ],
+        "reason": "an assumption it rests on failed a test on real data",
+        "statement": "P7.HabitatThreshold"
+      }
+    ],
+    "schema": "viridis-os-nodes-1",
+    "source": "jdhart81/viridis-research index/certified.json",
+    "waiting": [
+      {
+        "reason": "waiting for its public record (DOI)",
+        "statement": "P17.HarmonicNe"
+      },
+      {
+        "reason": "waiting for its public record (DOI)",
+        "statement": "P17.HeterozygosityDecay"
+      },
+      {
+        "reason": "in line for the nightly intake",
+        "statement": "P2.MultiRingAlignment"
+      },
+      {
+        "reason": "in line for the nightly intake",
+        "statement": "P2.SymbioticSurplus"
+      },
+      {
+        "reason": "in line for the nightly intake",
+        "statement": "P27.NetRegenerative"
+      },
+      {
+        "reason": "in line for the nightly intake",
+        "statement": "P29.RedundancyBounds"
+      },
+      {
+        "reason": "in line for the nightly intake",
+        "statement": "P7.SpeciesArea"
+      },
+      {
+        "reason": "in line for the nightly intake",
+        "statement": "P8.LandEquivalentRatio"
+      },
+      {
+        "reason": "in line for the nightly intake",
+        "statement": "P8.LightBudget"
+      },
+      {
+        "reason": "in line for the nightly intake",
+        "statement": "P9.EquivalentSoilMass"
+      },
+      {
+        "reason": "in line for the nightly intake",
+        "statement": "P9.SoilTurnover"
+      }
+    ]
+  }
 }
