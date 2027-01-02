@@ -2,7 +2,7 @@
   "standard": "VOS-CANON-AUTO-KERNELS-1",
   "source": {
     "repository": "https://github.com/jdhart81/viridis-canon",
-    "canon_commit": "16c4e223a988d2307f179fc754435f929e9434e4",
+    "canon_commit": "13496c2d9fb621d6713c4eec82d2d108b157410a",
     "ledger": "os/research_statements.json",
     "policy_standard": "VOS-AUTO-INTAKE-1"
   },
@@ -12,8 +12,8 @@
     "automatic_certification_authority": false
   },
   "stats": {
-    "kernels": 17,
-    "live": 17,
+    "kernels": 18,
+    "live": 18,
     "rolled_back": 0
   },
   "kernels": [
@@ -424,6 +424,30 @@
       "rolled_back_at": null,
       "rollback": "python3 -m canon_core auto-intake rollback --function corridor-single-failure-robustness",
       "certification_authority": false
+    },
+    {
+      "function_id": "equivalent-soil-mass-overstatement",
+      "name": "Equivalent soil mass: how much a fixed-depth soil carbon comparison overstates the change",
+      "status": "LIVE",
+      "live": true,
+      "statement": "P9.EquivalentSoilMass",
+      "class": "A",
+      "strengthens": null,
+      "decision_family": "continuity-monitoring",
+      "doi": "10.5281/zenodo.25473869",
+      "research_run": "runs/2026-12-18_P9",
+      "statement_sha256": "ab8bcc32bfd755f8c33b907a8892191f2213994523c305f9c45ad20de366fa58",
+      "manifest_path": "research/equivalent-soil-mass-overstatement/function.json",
+      "manifest_sha256": "ad0cdc2bd12c5442723f492b20897b08fae452eedc2c10b998f48d3e6e14b7eb",
+      "summary": "For a uniform soil profile surveyed twice, computes the fixed-depth carbon stocks and change, the equivalent-soil-mass stock and change over the baseline soil mass, and the exact amount, c1 * d * (rho1 - rho0), by which the fixed-depth comparison overstates (density rose) or understates (density fell) the change.",
+      "boundary": "Exact arithmetic of the uniform-profile model only. It does not establish that any real profile is uniform with depth, which is assumed and untested; it is not an equivalent-soil-mass correction for measured, layered cores, which needs cumulative soil mass and concentration by layer; it does not establish any real concentration, bulk density or stock, sampling or laboratory error, or whether a change is real carbon sequestration; it is not empirical validation, Viridis review, certification, a credit, or a registry determination.",
+      "proven": "With fixed-depth stock c * rho * d and equivalent-mass stock c * rho0 * d, the fixed-depth change exceeds the equivalent-mass change by exactly c1 * d * (rho1 - rho0) for all real values; when c1 > 0 and d > 0 this excess is positive exactly when bulk density rose, zero exactly when it is unchanged, and negative when it fell.",
+      "assumed": "Over the sampled depth the soil's carbon concentration and bulk density are constant with depth (a uniform profile), so the stock to depth d is c * rho * d and the equivalent-mass stock after a density change is c1 * rho0 * d. This premise is untested, and the concentrations, densities and depth supplied are taken as the real ones. It is not a correction for measured, layered cores.",
+      "empirical_validation": "NOT_VALIDATED",
+      "live_at": "2027-01-01T01:30:50Z",
+      "rolled_back_at": null,
+      "rollback": "python3 -m canon_core auto-intake rollback --function equivalent-soil-mass-overstatement",
+      "certification_authority": false
     }
   ],
   "nodes": {
@@ -492,11 +516,11 @@
     ],
     "counts": {
       "building_block": 6,
-      "decision": 37,
+      "decision": 38,
       "evidence": 14,
       "held": 2,
       "proven_statements": 43,
-      "waiting": 11
+      "waiting": 10
     },
     "decision": [
       {
@@ -1127,6 +1151,26 @@
           "P13.ProportionalShare"
         ],
         "unclear_tests": []
+      },
+      {
+        "assumption_label": "UNTESTED",
+        "assumption_label_text": "Its assumptions have not had a clear test on real data.",
+        "assumptions": [
+          {
+            "evidence": "UNTESTED",
+            "id": "M-UniformProfile",
+            "kind": "modelling",
+            "tests": [],
+            "text": "Over the sampled depth the soil's carbon concentration and bulk density are constant with depth, so the stock to depth d is c*rho*d and the equivalent-mass stock after a density change is c1*rho0*d."
+          }
+        ],
+        "id": "equivalent-soil-mass-overstatement",
+        "kind": "decision",
+        "name": "Equivalent soil mass: how much a fixed-depth soil carbon comparison overstates the change",
+        "statements": [
+          "P9.EquivalentSoilMass"
+        ],
+        "unclear_tests": []
       }
     ],
     "evidence": [
@@ -1419,10 +1463,6 @@
       {
         "reason": "in line for the nightly intake",
         "statement": "P8.LightBudget"
-      },
-      {
-        "reason": "in line for the nightly intake",
-        "statement": "P9.EquivalentSoilMass"
       },
       {
         "reason": "in line for the nightly intake",
